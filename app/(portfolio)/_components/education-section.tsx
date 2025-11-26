@@ -86,7 +86,7 @@ export default function EducationSection() {
     return (
         <section
             id="education"
-            className="relative py-12 sm:py-16 md:py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-background via-background to-primary-50/20 dark:to-primary-950/20 overflow-hidden"
+            className="relative py-12 sm:py-16 md:py-20 px-4 sm:px-6 lg:px-8"
             ref={ref}
         >
             {/* Soft gradient ring background */}
@@ -111,14 +111,6 @@ export default function EducationSection() {
                             </h2>
                             <div className="h-1 w-24 bg-gradient-to-r from-primary-500 via-primary-400 to-primary-500 rounded-full" />
                         </div>
-                        <motion.p
-                            className="text-base sm:text-lg text-foreground/70 max-w-xl"
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-                            transition={{ delay: 0.2, duration: 0.6 }}
-                        >
-                            A journey of continuous learning through universities and professional training programs that shaped my problem-solving mindset and engineering approach.
-                        </motion.p>
                     </div>
                 </motion.div>
 
@@ -135,7 +127,7 @@ export default function EducationSection() {
                             <motion.div
                                 key={education.institution}
                                 variants={itemVariants}
-                                className="relative rounded-3xl border border-white/10 bg-gradient-to-br from-white/[0.03] to-white/[0.01] dark:from-card/70 dark:to-card/30 backdrop-blur-xl p-5 sm:p-7 shadow-[0_25px_80px_rgba(15,23,42,0.15)] overflow-hidden"
+                                className="cursor-target relative rounded-3xl border border-white/10 bg-gradient-to-br from-white/[0.03] to-white/[0.01] dark:from-card/70 dark:to-card/30 backdrop-blur-xl p-5 sm:p-7 shadow-[0_25px_80px_rgba(15,23,42,0.15)] overflow-hidden"
                             >
                                 <div className="absolute inset-y-6 left-3 w-[2px] bg-gradient-to-b from-primary-500/40 to-transparent rounded-full opacity-60" />
                                 <div className="flex items-start gap-5 relative z-10">
@@ -183,7 +175,7 @@ export default function EducationSection() {
                             {memoizedStats.map((stat, index) => (
                                 <motion.div
                                     key={stat.label}
-                                    className="rounded-2xl border border-white/10 bg-gradient-to-br from-white/[0.08] to-white/[0.02] dark:from-card/90 dark:to-card/40 backdrop-blur-xl p-4 sm:p-5 shadow-[0_20px_60px_rgba(14,165,233,0.15)]"
+                                    className="cursor-target rounded-2xl border border-white/10 bg-gradient-to-br from-white/[0.08] to-white/[0.02] dark:from-card/90 dark:to-card/40 backdrop-blur-xl p-4 sm:p-5 shadow-[0_20px_60px_rgba(14,165,233,0.15)]"
                                     initial={{ opacity: 0, y: 20 }}
                                     animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
                                     transition={{ delay: 0.6 + index * 0.1, duration: 0.5 }}
@@ -251,7 +243,7 @@ export default function EducationSection() {
                             {memoizedImages.map((image, index) => (
                                 <motion.div
                                     key={image.alt}
-                                    className={`${image.className} overflow-hidden shadow-2xl border border-white/10 bg-card`}
+                                    className={`${image.className} overflow-hidden shadow-2xl border-4 border-white/50 bg-card`}
                                     initial={{ opacity: 0, ...(image.initial as Record<string, number>) }}
                                     animate={
                                         isInView
@@ -271,21 +263,6 @@ export default function EducationSection() {
                                     <div className="absolute inset-0 bg-gradient-to-t from-black/25 to-transparent" />
                                 </motion.div>
                             ))}
-
-                            {/* Floating badge */}
-                            <motion.div
-                                className="absolute top-10 left-0 bg-white/80 dark:bg-card/80 backdrop-blur-xl border border-white/40 rounded-2xl px-4 py-3 shadow-xl flex items-center gap-3"
-                                initial={{ opacity: 0, y: -10 }}
-                                animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: -10 }}
-                                transition={{ delay: 1, duration: 0.6 }}
-                                whileHover={{ scale: 1.05 }}
-                            >
-                                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-500 to-primary-600 flex items-center justify-center text-white font-semibold">A+</div>
-                                <div>
-                                    <p className="text-xs text-foreground/60">Dean&apos;s List</p>
-                                    <p className="text-sm font-semibold text-foreground">Top 10% of Class</p>
-                                </div>
-                            </motion.div>
                         </div>
                     </motion.div>
                 </div>

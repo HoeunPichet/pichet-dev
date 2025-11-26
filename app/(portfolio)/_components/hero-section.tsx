@@ -182,7 +182,7 @@ export default function HeroSection() {
     return (
         <section
             id="about"
-            className="relative min-h-screen flex items-center justify-center pt-16 sm:pt-20 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-background via-background to-primary-50/20 dark:to-transparent overflow-hidden"
+            className="relative min-h-screen flex items-center justify-center pt-16 sm:pt-20 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden"
         >
             {/* Scroll Indicator - Gen Z Style */}
             <motion.div
@@ -216,7 +216,7 @@ export default function HeroSection() {
             <div className="fixed top-0 left-0 inset-0 z-0">
                 <ParticlesComponent
                     id="hero-particles"
-                    number={80}
+                    number={30}
                     opacity={0.3}
                     linkDistance={150}
                     particleSize={{ min: 3, max: 7 }}

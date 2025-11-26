@@ -77,7 +77,7 @@ export default function ProjectsSection() {
     return (
         <section
             id="projects"
-            className="py-12 sm:py-16 md:py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-background to-primary-50/10 dark:to-primary-950/10"
+            className="py-12 sm:py-16 md:py-20 px-4 sm:px-6 lg:px-8"
             ref={ref}
         >
             <div className="container mx-auto max-w-7xl">

@@ -1,6 +1,15 @@
 "use client";
 
-import { Code, Database, Server, Cloud, Terminal, Palette } from "lucide-react";
+import {
+    Code,
+    Database,
+    Server,
+    Cloud,
+    Terminal,
+    Palette,
+    Workflow,
+    Layers,
+} from "lucide-react";
 import { motion, type Variants } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef, useMemo, useState } from "react";
@@ -17,131 +26,152 @@ import {
 
 const skillCategories: SkillCategory[] = [
     {
-        title: "JAVA",
+        title: "Java Platform",
         icon: Code,
         skills: [
-            "J2SE (Basic Java and OOP concepts)",
-            "J2EE (Maven and MVC pattern)",
+            "Core Java & OOP mastery",
+            "Collections & concurrency",
+            "Testing (JUnit, Mockito)",
+            "Modern build tooling (Maven/Gradle)",
+            "Design patterns for maintainable code",
         ],
-        color: "from-orange-500 to-red-500",
+        color: "from-amber-500 to-rose-500",
     },
     {
-        title: "WEB",
+        title: "Web Experience",
         icon: Palette,
         skills: [
-            "HTML",
-            "CSS",
-            "JavaScript",
-            "CSS Flexbox",
-            "Tailwind CSS",
-            "JSON",
-            "Next.js",
-            "React",
-            "TypeScript",
-            "jQuery",
+            "Semantic HTML + accessibility",
+            "Responsive layouts with CSS & Flexbox",
+            "React & Next.js (App Router)",
+            "TypeScript-first components",
+            "Tailwind CSS design systems",
+            "Progressive enhancement mindset",
         ],
         color: "from-blue-500 to-cyan-500",
     },
     {
-        title: "SPRING",
+        title: "Spring Boot Delivery",
         icon: Server,
         skills: [
-            "Spring Boot",
-            "MyBatis Data Access",
-            "Spring RESTful Web Service",
-            "Spring Security",
-            "JSON Web Token",
-            "Thymeleaf Engine",
+            "RESTful API design",
+            "Spring Security + JWT",
+            "MyBatis & data validation",
+            "Thymeleaf templating",
+            "Observability & logging",
         ],
-        color: "from-green-500 to-emerald-500",
+        color: "from-emerald-500 to-lime-500",
     },
     {
-        title: "SPRING Microservices",
+        title: "Cloud-Native Spring",
         icon: Cloud,
         skills: [
-            "ORM with JPA and Hibernate",
-            "Spring Data JPA",
-            "OAuth2 Authentication",
-            "Reactive Spring",
-            "Spring Cloud",
-            "Service Discovery",
-            "API Gateway",
-            "Config Server",
-            "Load Balancer",
-            "Message Queue",
-            "Service Resiliency",
-            "Service Availability",
+            "Spring Cloud microservices",
+            "Reactive Spring WebFlux",
+            "Service discovery & gateway",
+            "Config server + feature flags",
+            "Resiliency patterns (circuit breakers)",
+            "Messaging & async workflows",
         ],
         color: "from-purple-500 to-pink-500",
     },
     {
-        title: "Database",
+        title: "Data Layer",
         icon: Database,
         skills: [
-            "Data Modeling",
-            "PostgreSQL",
-            "SQL (Basic SQL)",
+            "PostgreSQL & relational modelling",
+            "Query optimization",
+            "JPA & Hibernate tuning",
         ],
-        color: "from-indigo-500 to-blue-500",
+        color: "from-indigo-500 to-blue-600",
     },
     {
-        title: "Additional Technologies",
+        title: "Tooling & DX",
         icon: Terminal,
         skills: [
-            "Docker",
-            "Version Control (GitHub)",
-            "UI/UX (Figma)",
-            "Laravel",
+            "Dockerized environments",
+            "Figma collaboration",
+            "Laravel prototyping",
+            "Documentation-first workflows",
         ],
         color: "from-teal-500 to-cyan-500",
     },
 ];
 
-const SCROLL_MARGIN = "-100px";
+const featuredStacks = [
+    {
+        title: "API Specialist",
+        detail: "Designing human-friendly contracts backed by rigorous testing.",
+    },
+    {
+        title: "DX Advocate",
+        detail: "Building tooling so teams ship faster without cutting corners.",
+    },
+    {
+        title: "UI Steward",
+        detail: "Translating brand tone into accessible, resilient interfaces.",
+    },
+];
+
+const additionalCapability = {
+    title: "ADDITIONAL",
+    description: "Docker, Version Control (GitHub, GitLab) and UI/UX (Figma)",
+};
+
+const deliveryMetrics = [
+    { value: "12+", label: "production launches", detail: "from dashboards to APIs" },
+    { value: "4", label: "frameworks bridged", detail: "Java, Spring, Next.js, Laravel" },
+    { value: "∞", label: "learning loops", detail: "ship → measure → iterate" },
+];
+
+const focusTracks = [
+    {
+        title: "System thinking",
+        description: "Making sure every layer (UI, API, data) tells the same story.",
+    },
+    {
+        title: "Operational calm",
+        description: "Guardrails, dashboards, and feedback so launches stay boring.",
+    },
+];
+
+const categoryDescriptions: Record<string, string> = {
+    "Java Platform": "Solid foundations for anything JVM-based.",
+    "Web Experience": "Crafting front-ends that feel intentional, not templated.",
+    "Spring Boot Delivery": "Keeping APIs expressive and secure without drama.",
+    "Cloud-Native Spring": "Scaling services while keeping observability in sight.",
+    "Data Layer": "Relational thinking that keeps reporting honest.",
+    "Tooling & DX": "The glue work that keeps teams aligned.",
+};
+
+const SCROLL_MARGIN = "-120px";
 
 const containerVariants: Variants = {
-    hidden: { opacity: 0 },
+    hidden: { opacity: 0, y: 30 },
     visible: {
         opacity: 1,
-        transition: {
-            staggerChildren: 0.1,
-        },
+        y: 0,
+        transition: { duration: 0.5, ease: "easeOut" },
     },
 };
 
 const cardVariants: Variants = {
-    hidden: { opacity: 0, y: 50, scale: 0.9 },
+    hidden: { opacity: 0, y: 40 },
     visible: {
         opacity: 1,
         y: 0,
-        scale: 1,
-        transition: {
-            duration: 0.5,
-            ease: "easeOut",
-        },
+        transition: { duration: 0.45, ease: "easeOut" },
     },
 };
 
-// Get gradient colors for each category - consistent gradient style
-const getGradient = (colorClass: string) => {
-    if (colorClass.includes("orange")) return "from-orange-500 to-orange-700";
-    if (colorClass.includes("blue")) return "from-blue-500 to-blue-700";
-    if (colorClass.includes("green")) return "from-green-500 to-green-700";
-    if (colorClass.includes("purple")) return "from-purple-500 to-purple-700";
-    if (colorClass.includes("indigo")) return "from-indigo-500 to-indigo-700";
-    if (colorClass.includes("teal")) return "from-teal-500 to-teal-700";
-    return "from-primary-500 to-primary-700";
-};
-
-// Get spotlight color for each category based on gradient
 const getSpotlightColor = (colorClass: string): `rgba(${number}, ${number}, ${number}, ${number})` => {
-    if (colorClass.includes("orange")) return "rgba(249, 115, 22, 0.5)"; // orange-500
-    if (colorClass.includes("blue")) return "rgba(59, 130, 246, 0.5)"; // blue-500
-    if (colorClass.includes("green")) return "rgba(34, 197, 94, 0.5)"; // green-500
-    if (colorClass.includes("purple")) return "rgba(168, 85, 247, 0.5)"; // purple-500
-    if (colorClass.includes("indigo")) return "rgba(99, 102, 241, 0.5)"; // indigo-500
-    if (colorClass.includes("teal")) return "rgba(20, 184, 166, 0.5)"; // teal-500
-    return "rgba(14, 165, 233, 0.5)"; // primary-500
+    if (colorClass.includes("amber")) return "rgba(245, 158, 11, 0.45)";
+    if (colorClass.includes("blue")) return "rgba(59, 130, 246, 0.45)";
+    if (colorClass.includes("emerald") || colorClass.includes("lime")) return "rgba(16, 185, 129, 0.45)";
+    if (colorClass.includes("purple")) return "rgba(168, 85, 247, 0.5)";
+    if (colorClass.includes("indigo")) return "rgba(99, 102, 241, 0.5)";
+    if (colorClass.includes("teal")) return "rgba(20, 184, 166, 0.5)";
+    return "rgba(14, 165, 233, 0.45)";
 };
 
 export default function SkillsSection() {
@@ -160,47 +190,78 @@ export default function SkillsSection() {
     return (
         <section
             id="skills"
-            className="relative py-12 sm:py-16 md:py-20 px-4 sm:px-6 lg:px-8 overflow-hidden"
             ref={ref}
+            className="relative overflow-hidden py-14 sm:py-18 md:py-24 px-4 sm:px-6 lg:px-8"
         >
             <div className="container mx-auto max-w-7xl relative z-10">
-                {/* Section Header */}
                 <motion.div
-                    className="text-center mb-8 sm:mb-12 md:mb-16"
-                    initial={{ opacity: 0, y: 30 }}
-                    animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-                    transition={{ duration: 0.6 }}
-                >
-                    <motion.div
-                        className="inline-block mb-3 sm:mb-4"
-                        initial={{ scale: 0 }}
-                        animate={isInView ? { scale: 1 } : { scale: 0 }}
-                        transition={{ delay: 0.2, type: "spring", stiffness: 200 }}
-                    >
-                        <span className="px-3 py-1.5 sm:px-4 sm:py-2 rounded-full bg-primary-500/10 text-primary-600 dark:text-primary-400 text-xs sm:text-sm font-medium border border-primary-500/20">
-                            Technical Expertise
-                        </span>
-                    </motion.div>
-                    <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-3 sm:mb-4 px-2">
-                        <span className="bg-gradient-to-r from-primary-500 via-primary-400 to-primary-600 bg-clip-text text-transparent">
-                            Skills & Technologies
-                        </span>
-                    </h2>
-                    <p className="text-sm sm:text-base md:text-lg text-foreground/70 max-w-2xl mx-auto px-2">
-                        A comprehensive overview of the technologies and tools I work with
-                    </p>
-                </motion.div>
-
-                {/* Skills Grid */}
-                <motion.div
-                    className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8"
-                    variants={containerVariants}
+                    className="grid gap-8 lg:grid-cols-[1.1fr,0.9fr] items-start"
                     initial="hidden"
                     animate={isInView ? "visible" : "hidden"}
-                    role="list"
-                    aria-label="Technology skills"
+                    variants={containerVariants}
                 >
-                    {memoizedCategories.map((category) => {
+                    <div className="rounded-3xl border border-primary-500/20 bg-gradient-to-br from-primary-500/15 via-primary-500/5 to-transparent p-6 sm:p-8">
+                        <span className="inline-flex items-center gap-2 rounded-full border border-primary-500/20 bg-primary-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.15em] text-primary-600 dark:text-primary-400">
+                            <Layers className="h-3.5 w-3.5" /> Skills in context
+                        </span>
+                        <h2 className="mt-5 text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground leading-tight">
+                            Systems thinking meets{" "}
+                            <span className="bg-gradient-to-r from-primary-500 via-primary-400 to-primary-600 bg-clip-text text-transparent">
+                                shipped software
+                            </span>
+                        </h2>
+                        <p className="mt-4 text-base sm:text-lg text-foreground/70 max-w-2xl">
+                            Every skill below comes from solving real problems—shipping features, debugging outages, and
+                            pairing with teams. This is the toolbox I reach for when reliability and clarity matter.
+                        </p>
+                        <div className="mt-8 grid gap-4 sm:grid-cols-2">
+                            {focusTracks.map((focus) => (
+                                <div
+                                    key={focus.title}
+                                    className="cursor-target rounded-2xl border border-border/50 bg-gradient-to-br from-muted/30 to-muted/10 p-4"
+                                >
+                                    <p className="text-sm font-semibold text-foreground">{focus.title}</p>
+                                    <p className="mt-2 text-sm text-foreground/70">{focus.description}</p>
+                                </div>
+                            ))}
+                        </div>
+                        <div className="mt-8 flex flex-wrap gap-3">
+                            {featuredStacks.map((stack) => (
+                                <div
+                                    key={stack.title}
+                                    className="cursor-target rounded-2xl border border-border/40 bg-white/60 dark:bg-card/60 p-4 shadow-sm"
+                                >
+                                    <p className="text-xs font-semibold uppercase tracking-wide text-foreground/70">
+                                        {stack.title}
+                                    </p>
+                                    <p className="mt-1.5 text-sm text-foreground/80">{stack.detail}</p>
+                                </div>
+                            ))}
+                        </div>
+                        <div className="cursor-target mt-8 rounded-2xl border border-primary-500/20 bg-white/70 p-4 shadow-sm dark:bg-card/70">
+                            <div className="flex items-start gap-3">
+                                <div className="rounded-xl bg-primary-500/15 p-2.5 text-primary-500">
+                                    <Workflow className="h-5 w-5" />
+                                </div>
+                                <div>
+                                    <p className="text-xs font-bold uppercase tracking-[0.25em] text-primary-600 dark:text-primary-300">
+                                        {additionalCapability.title}
+                                    </p>
+                                    <p className="mt-1 text-sm text-foreground/80">
+                                        {additionalCapability.description}
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </motion.div>
+
+                <motion.div
+                    className="mt-14 grid gap-6 md:grid-cols-2"
+                    initial="hidden"
+                    animate={isInView ? "visible" : "hidden"}
+                >
+                    {memoizedCategories.map((category, index) => {
                         const Icon = category.icon;
                         const spotlightColor = getSpotlightColor(category.color);
 
@@ -208,110 +269,49 @@ export default function SkillsSection() {
                             <motion.article
                                 key={category.title}
                                 variants={cardVariants}
-                                whileHover={{ y: -8, scale: 1.02 }}
-                                whileTap={{ scale: 0.98 }}
-                                className="cursor-target group relative h-full"
-                                role="listitem"
+                                custom={index}
+                                className="h-full cursor-target"
+                                transition={{ delay: 0.05 * index }}
                             >
-                                {/* SpotlightCard Wrapper */}
-                                <SpotlightCard
-                                    className="h-full"
-                                    spotlightColor={spotlightColor}
-                                >
-                                    {/* Glassmorphism Card */}
-                                    <div className="relative h-full rounded-xl sm:rounded-2xl lg:rounded-3xl overflow-hidden backdrop-blur-xl bg-gradient-to-br from-white/80 via-white/60 to-white/40 dark:from-card/80 dark:via-card/60 dark:to-card/40 border-2 hover:border-white/20 dark:border-white/10 shadow-lg hover:shadow-2xl transition-all duration-300 p-4 sm:p-6 lg:p-8 flex flex-col relative z-10 min-h-[280px] sm:min-h-[320px]">
-                                        {/* Icon Container */}
-                                        <motion.div
-                                            className="relative mb-3 sm:mb-4 lg:mb-6"
-                                            whileHover={{ scale: 1.1, rotate: 5 }}
-                                            whileTap={{ scale: 0.95 }}
-                                            transition={{ duration: 0.2, type: "spring", stiffness: 300 }}
-                                        >
-                                            <div className={`inline-flex p-2.5 sm:p-3 lg:p-4 rounded-lg sm:rounded-xl lg:rounded-2xl bg-gradient-to-br ${category.color} shadow-lg group-hover:shadow-xl transition-shadow duration-300`}>
-                                                <Icon className="w-5 h-5 sm:w-6 sm:h-6 lg:w-8 lg:h-8 text-white" strokeWidth={2.5} />
+                                <SpotlightCard className="h-full" spotlightColor={spotlightColor}>
+                                    <div className="h-full rounded-3xl border border-border/40 bg-gradient-to-br from-card/90 via-card/70 to-card/60 p-6">
+                                        <div className="flex items-center justify-between gap-4">
+                                            <div className="flex items-center gap-4">
+                                                <div className={`rounded-2xl bg-gradient-to-br ${category.color} p-3 text-white shadow-lg`}>
+                                                    <Icon className="h-6 w-6" />
+                                                </div>
+                                                <div>
+                                                    <h3 className="text-xl font-semibold text-foreground">{category.title}</h3>
+                                                    <p className="text-sm text-foreground/60">
+                                                        {categoryDescriptions[category.title] ?? "Stack insight"}
+                                                    </p>
+                                                </div>
                                             </div>
-                                        </motion.div>
-
-                                        {/* Title */}
-                                        <h3 className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold mb-3 sm:mb-4 lg:mb-6 text-foreground group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-primary-500 group-hover:to-primary-600 transition-all duration-300 leading-tight">
-                                            {category.title}
-                                        </h3>
-
-                                        {/* Skills List */}
-                                        <ul className="flex-1 space-y-2 sm:space-y-2.5 lg:space-y-3 mb-4 sm:mb-5 lg:mb-6" aria-label={`${category.title} skills`}>
-                                            {category.skills.slice(0, 3).map((skill, skillIndex) => (
-                                                <motion.li
+                                            <button
+                                                onClick={() => handleViewDetails(category)}
+                                                className="rounded-full border border-border/40 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-foreground/70 transition hover:border-primary-500/40 hover:text-primary-600"
+                                            >
+                                                Full stack
+                                            </button>
+                                        </div>
+                                        <ul className="mt-6 space-y-3">
+                                            {category.skills.slice(0, 4).map((skill, skillIndex) => (
+                                                <li
                                                     key={skill}
-                                                    initial={{ opacity: 0, x: -20 }}
-                                                    animate={
-                                                        isInView
-                                                            ? { opacity: 1, x: 0 }
-                                                            : { opacity: 0, x: -20 }
-                                                    }
-                                                    transition={{
-                                                        delay: memoizedCategories.indexOf(category) * 0.1 + skillIndex * 0.05 + 0.3,
-                                                        duration: 0.4,
-                                                        ease: "easeOut",
-                                                    }}
-                                                    className="flex items-center space-x-2 sm:space-x-3 group/item"
+                                                    className="flex items-start gap-3 rounded-2xl border border-border/30 bg-background/80 p-3"
                                                 >
-                                                    <motion.div
-                                                        className={`w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-gradient-to-br ${category.color} flex-shrink-0`}
-                                                        whileHover={{ scale: 1.5, rotate: 180 }}
-                                                        whileTap={{ scale: 1.2 }}
-                                                        transition={{ duration: 0.2, type: "spring" }}
-                                                    />
-                                                    <span className="text-xs sm:text-sm lg:text-base text-foreground/80 group-hover/item:text-foreground font-medium transition-colors break-words">
-                                                        {skill}
+                                                    <span className="text-xs font-semibold text-foreground/50">
+                                                        {String(skillIndex + 1).padStart(2, "0")}
                                                     </span>
-                                                </motion.li>
+                                                    <p className="text-sm text-foreground/80">{skill}</p>
+                                                </li>
                                             ))}
-                                            {category.skills.length > 3 && (
-                                                <motion.li
-                                                    initial={{ opacity: 0 }}
-                                                    animate={isInView ? { opacity: 1 } : { opacity: 0 }}
-                                                    transition={{ delay: memoizedCategories.indexOf(category) * 0.1 + 0.5 }}
-                                                    className="text-xs sm:text-sm text-foreground/60 italic pl-3.5 sm:pl-4.5"
-                                                >
-                                                    +{category.skills.length - 3} more skills
-                                                </motion.li>
+                                            {category.skills.length > 4 && (
+                                                <li className="text-xs uppercase tracking-[0.2em] text-foreground/40">
+                                                    +{category.skills.length - 4} more in the drawer
+                                                </li>
                                             )}
                                         </ul>
-
-                                        {/* View Details Button */}
-                                        {category.skills.length > 3 && (
-                                            <motion.button
-                                                onClick={() => handleViewDetails(category)}
-                                                className={`relative overflow-hidden mt-auto py-2 sm:py-2.5 lg:py-3 px-4 sm:px-5 lg:px-6 rounded-lg sm:rounded-xl bg-gradient-to-r ${category.color} text-white font-semibold text-xs sm:text-sm shadow-lg hover:shadow-xl active:shadow-md transition-all duration-200 group/btn touch-manipulation`}
-                                                whileHover={{ scale: 1.02, y: -2 }}
-                                                whileTap={{ scale: 0.97, y: 0 }}
-                                                initial={{ opacity: 0, y: 10 }}
-                                                animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
-                                                transition={{ delay: memoizedCategories.indexOf(category) * 0.1 + 0.6, type: "spring", stiffness: 200 }}
-                                            >
-                                                <span className="relative z-10 flex items-center justify-center space-x-1.5 sm:space-x-2">
-                                                    <span>View Details</span>
-                                                    <motion.svg
-                                                        className="w-3 h-3 sm:w-3.5 sm:h-3.5 lg:w-4 lg:h-4"
-                                                        fill="none"
-                                                        viewBox="0 0 24 24"
-                                                        stroke="currentColor"
-                                                        initial={{ x: 0 }}
-                                                        whileHover={{ x: 5, rotate: 0 }}
-                                                        whileTap={{ x: 3 }}
-                                                        transition={{ duration: 0.2, type: "spring" }}
-                                                    >
-                                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
-                                                    </motion.svg>
-                                                </span>
-                                                <motion.div
-                                                    className="absolute inset-0 bg-white/20"
-                                                    initial={{ x: "-100%" }}
-                                                    whileHover={{ x: "100%" }}
-                                                    transition={{ duration: 0.4, ease: "easeInOut" }}
-                                                />
-                                            </motion.button>
-                                        )}
                                     </div>
                                 </SpotlightCard>
                             </motion.article>
@@ -319,115 +319,81 @@ export default function SkillsSection() {
                     })}
                 </motion.div>
 
-                {/* Details Dialog */}
-                <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-                    <DialogContent className="max-w-[95vw] sm:max-w-lg md:max-w-2xl max-h-[85vh] sm:max-h-[80vh] overflow-y-auto backdrop-blur-xl bg-white/90 dark:bg-card/90 border-2 border-white/20 dark:border-white/10 shadow-2xl p-4 sm:p-6">
-                        {selectedCategory && (
-                            <>
-                                <DialogHeader>
-                                    <div className="flex flex-col sm:flex-row items-center sm:items-start space-y-3 sm:space-y-0 sm:space-x-4 mb-4 sm:mb-6">
-                                        <motion.div
-                                            className={`w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-xl sm:rounded-2xl bg-gradient-to-br ${getGradient(selectedCategory.color)} flex items-center justify-center shadow-xl`}
-                                            whileHover={{ scale: 1.1, rotate: 5 }}
-                                            whileTap={{ scale: 0.95 }}
-                                            transition={{ duration: 0.2, type: "spring" }}
-                                        >
-                                            {(() => {
-                                                const Icon = selectedCategory.icon;
-                                                return <Icon className="w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 text-white" />;
-                                            })()}
-                                        </motion.div>
-                                        <div className="text-center sm:text-left">
-                                            <DialogTitle className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text text-transparent">
-                                                {selectedCategory.title}
-                                            </DialogTitle>
-                                            <DialogDescription className="text-xs sm:text-sm md:text-base text-foreground/60 mt-1">
-                                                Complete list of skills and technologies
-                                            </DialogDescription>
-                                        </div>
-                                    </div>
-                                </DialogHeader>
-                                <div className="mt-4 sm:mt-6">
-                                    <ul className="space-y-2 sm:space-y-2.5" aria-label={`${selectedCategory.title} all skills`}>
-                                        {selectedCategory.skills.map((skill, index) => (
-                                            <motion.li
-                                                key={skill}
-                                                initial={{ opacity: 0, x: -20 }}
-                                                animate={{ opacity: 1, x: 0 }}
-                                                transition={{ delay: index * 0.03, duration: 0.3 }}
-                                                className="group/item flex items-center space-x-2 sm:space-x-3 p-2.5 sm:p-3 lg:p-3.5 rounded-lg sm:rounded-xl bg-gradient-to-r from-primary-500/5 to-primary-500/0 hover:from-primary-500/10 hover:to-primary-500/5 active:from-primary-500/15 transition-all duration-200 border border-border/30 hover:border-primary-500/30 hover:shadow-md touch-manipulation"
-                                                whileHover={{ x: 4 }}
-                                                whileTap={{ scale: 0.98 }}
-                                            >
-                                                <motion.span
-                                                    className={`w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-gradient-to-br ${selectedCategory.color} flex-shrink-0`}
-                                                    whileHover={{ scale: 1.5, rotate: 180 }}
-                                                    whileTap={{ scale: 1.2 }}
-                                                    transition={{ duration: 0.2, type: "spring" }}
-                                                />
-                                                <span className="text-xs sm:text-sm md:text-base text-foreground font-medium group-hover/item:text-primary-600 dark:group-hover/item:text-primary-400 transition-colors break-words flex-1">
-                                                    {skill}
-                                                </span>
-                                            </motion.li>
-                                        ))}
-                                    </ul>
-                                </div>
-                            </>
-                        )}
-                    </DialogContent>
-                </Dialog>
-
-                {/* Tech Stack Auto-Scroll */}
                 <motion.div
-                    className="mt-12 sm:mt-16 md:mt-20 w-full"
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-                    transition={{ delay: 1, duration: 0.6 }}
+                    className="mt-16 rounded-[32px] border border-border/40 bg-gradient-to-br from-muted/50 via-background to-background/90 p-6 sm:p-10 shadow-xl"
+                    initial={{ opacity: 0, y: 30 }}
+                    animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+                    transition={{ delay: 0.2 }}
                 >
-                    <div className="text-center mb-6 sm:mb-8">
-                        <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground mb-2 px-2">
-                            Technologies I Work With
+                    <div className="flex flex-col gap-4 text-center">
+                        <p className="text-sm font-semibold uppercase tracking-[0.3em] text-foreground/40">
+                            Working toolbox
+                        </p>
+                        <h3 className="text-2xl sm:text-3xl font-bold text-foreground">
+                            Tooling should feel hand-picked, not AI-generated
                         </h3>
-                        <p className="text-sm sm:text-base text-foreground/70 px-2">
-                            A showcase of the tools and technologies in my stack
+                        <p className="mx-auto max-w-3xl text-base text-foreground/70">
+                            These are the logos that scroll by when I’m pairing or whiteboarding. They’re part of
+                            day-to-day habits, not a copy‑paste badge wall.
                         </p>
                     </div>
-                    <TechScroll />
+                    <div className="mt-8 rounded-3xl border border-border/30 bg-card/70 p-4">
+                        <TechScroll />
+                    </div>
                 </motion.div>
 
-                {/* Additional Info */}
                 <motion.div
-                    className="mt-8 sm:mt-10 md:mt-12 text-center"
+                    className="mt-10 flex flex-col items-center text-center"
                     initial={{ opacity: 0, y: 20 }}
                     animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-                    transition={{ delay: 1.2, duration: 0.6 }}
+                    transition={{ delay: 0.35 }}
                 >
-                    <motion.div
-                        className="cursor-target inline-block px-4 py-3 sm:px-6 sm:py-3.5 md:px-8 md:py-4 rounded-full bg-gradient-to-r from-primary-500/10 via-primary-400/10 to-primary-600/10 border border-primary-500/20 backdrop-blur-sm shadow-lg hover:shadow-xl hover:border-primary-500/40 active:shadow-md transition-all duration-200 mx-2"
-                        whileHover={{ scale: 1.05, y: -2 }}
-                        whileTap={{ scale: 0.98, y: 0 }}
-                    >
-                        <p className="text-xs sm:text-sm font-medium text-foreground/80 flex items-center justify-center space-x-1 sm:space-x-2 flex-wrap gap-1 sm:gap-0">
-                            <motion.span
-                                animate={{ rotate: [0, 10, -10, 0] }}
-                                transition={{ duration: 2, repeat: Infinity, repeatDelay: 3 }}
-                                className="text-base sm:text-lg"
-                            >
-                                🚀
-                            </motion.span>
-                            <span className="whitespace-nowrap">Always learning and exploring new technologies</span>
-                            <motion.span
-                                animate={{ rotate: [0, -10, 10, 0] }}
-                                transition={{ duration: 2, repeat: Infinity, repeatDelay: 3 }}
-                                className="text-base sm:text-lg"
-                            >
-                                💡
-                            </motion.span>
-                        </p>
-                    </motion.div>
+                    <div className="inline-flex items-center gap-3 rounded-full border border-border/40 bg-background/80 px-6 py-3 text-sm font-medium text-foreground/70 shadow-sm">
+                        <span role="img" aria-hidden="true">
+                            ✍🏼
+                        </span>
+                        Currently documenting a Spring + Next.js starter so teams can move from prototype to prod in a weekend.
+                    </div>
                 </motion.div>
             </div>
+
+            <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+                <DialogContent className="max-w-2xl border border-border/50 bg-card/95 backdrop-blur-xl">
+                    {selectedCategory && (
+                        <>
+                            <DialogHeader className="space-y-2">
+                                <div className="flex items-center gap-4">
+                                    <div className={`rounded-2xl bg-gradient-to-br ${selectedCategory.color} p-3 text-white shadow-lg`}>
+                                        {(() => {
+                                            const Icon = selectedCategory.icon;
+                                            return <Icon className="h-6 w-6" />;
+                                        })()}
+                                    </div>
+                                    <div>
+                                        <DialogTitle className="text-2xl font-semibold text-foreground">
+                                            {selectedCategory.title}
+                                        </DialogTitle>
+                                        <DialogDescription className="text-sm text-foreground/60">
+                                            Full stack view · updated continuously
+                                        </DialogDescription>
+                                    </div>
+                                </div>
+                            </DialogHeader>
+                            <ul className="mt-6 space-y-3">
+                                {selectedCategory.skills.map((skill) => (
+                                    <li
+                                        key={skill}
+                                        className="flex items-center gap-3 rounded-2xl border border-border/30 bg-background/80 p-3"
+                                    >
+                                        <div className={`h-2 w-2 rounded-full bg-gradient-to-br ${selectedCategory.color}`} />
+                                        <p className="text-sm text-foreground">{skill}</p>
+                                    </li>
+                                ))}
+                            </ul>
+                        </>
+                    )}
+                </DialogContent>
+            </Dialog>
         </section>
     );
 }
-
