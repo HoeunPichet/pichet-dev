@@ -3,6 +3,7 @@
 import Navbar from "./_components/navbar";
 import HeroSection from "./_components/hero-section";
 import SkillsSection from "./_components/skills-section";
+import EducationSection from "./_components/education-section";
 import ProjectsSection from "./_components/projects-section";
 import ContactSection from "./_components/contact-section";
 import { motion } from "framer-motion";
@@ -33,6 +34,7 @@ export default function PortfolioPage() {
             <main className="w-full">
                 <HeroSection />
                 <SkillsSection />
+                <EducationSection />
                 <ProjectsSection />
                 <ContactSection />
             </main>
