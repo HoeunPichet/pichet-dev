@@ -35,7 +35,7 @@ const collageImages = [
         className: "absolute top-0 right-0 w-[70%] h-[45%] rounded-2xl md:rounded-[32px] z-30",
         initial: { opacity: 0, rotate: -5, y: -30 },
         animate: { rotate: -2 },
-        delay: 0.4,
+        delay: 0.2,
     },
     {
         src: "/images/education/book.jpg",
@@ -43,7 +43,7 @@ const collageImages = [
         className: "absolute bottom-4 left-0 w-[55%] h-[48%] rounded-2xl md:rounded-[32px] z-20",
         initial: { opacity: 0, rotate: 5, y: 30 },
         animate: { rotate: 3 },
-        delay: 0.6,
+        delay: 0.2,
     },
     {
         src: "/images/education/laptop.jpg",
@@ -51,7 +51,7 @@ const collageImages = [
         className: "absolute bottom-0 right-2 w-[52%] h-[42%] rounded-2xl md:rounded-[32px] z-10",
         initial: { opacity: 0, rotate: -3, y: 30 },
         animate: { rotate: -1 },
-        delay: 0.8,
+        delay: 0.2,
     },
 ];
 

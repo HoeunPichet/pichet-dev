@@ -25,10 +25,10 @@ export default function PortfolioPage() {
         <div className="min-h-screen">
             <TargetCursor
                 targetSelector=".cursor-target"
-                spinDuration={3}
+                spinDuration={5}
                 hideDefaultCursor={true}
-                hoverDuration={0.3}
-                parallaxOn={true}
+                hoverDuration={0.5}
+                parallaxOn={false}
             />
             <Navbar />
             <main className="w-full">
